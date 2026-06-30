@@ -1,0 +1,70 @@
+<div class="checkout-overlay" *ngIf="isOpen">
+  <div class="checkout-modal">
+
+    <!-- ✅ Checkout Form -->
+    <div *ngIf="!isConfirmed">
+      <h2>Checkout</h2>
+
+      <!-- ✅ Order Summary -->
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div *ngFor="let item of cartItems" class="order-item">
+          <span>{{ item.product?.name }}</span>
+          <span>Qty: {{ item.quantity }}</span>
+          <span>₹{{ item.product?.price }}</span>
+        </div>
+        <hr>
+        <h3>Total: ₹{{ totalAmount }}</h3>
+      </div>
+
+      <!-- ✅ Error Message -->
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <!-- ✅ Form -->
+      <form>
+        <input
+          placeholder="Full Name *"
+          [(ngModel)]="formData.fullName"
+          name="fullName">
+
+        <input
+          placeholder="Email *"
+          [(ngModel)]="formData.email"
+          name="email">
+
+        <input
+          placeholder="Street"
+          [(ngModel)]="formData.street"
+          name="street">
+
+        <input
+          placeholder="Postal Code"
+          [(ngModel)]="formData.postalCode"
+          name="postalCode">
+
+        <input
+          placeholder="City"
+          [(ngModel)]="formData.city"
+          name="city">
+
+        <!-- ✅ Loading state -->
+        <button
+          type="button"
+          (click)="submit()"
+          [disabled]="isLoading">
+          {{ isLoading ? 'Placing Order...' : 'Submit Order' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- ✅ Success Screen -->
+    <div *ngIf="isConfirmed" class="confirmation">
+      <h2>✔ Thank You, {{ formData.fullName }}!</h2>
+      <p>Your order has been confirmed</p>
+      <p>Confirmation will be sent to: {{ formData.email }}</p>
+      <h3>Total Paid: ₹{{ totalAmount }}</h3>
+      <button (click)="close()">Close</button>
+    </div>
+
+  </div>
+</div>

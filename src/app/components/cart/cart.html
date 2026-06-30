@@ -1,0 +1,106 @@
+<div 
+class="cart-overlay"
+*ngIf="isOpen">
+
+
+<div class="cart-modal">
+
+
+<div class="cart-header">
+
+<h2>
+Your Cart
+</h2>
+
+
+<button 
+(click)="closeCart()">
+
+&times;
+
+</button>
+
+
+</div>
+
+
+
+
+<div class="cart-body">
+
+
+<p 
+*ngIf="cartItems.length===0"
+class="cart-empty">
+
+Your cart is empty.
+
+</p>
+
+
+
+
+<ul *ngIf="cartItems.length > 0">
+  <ng-container *ngFor="let item of cartItems; let i = index">
+    <li class="cart-item" *ngIf="item.product"> <!-- ✅ skip null products -->
+      <img [src]="item.product.image" [alt]="item.product.name">
+      <div>
+        <h3>{{ item.product.name }}</h3>
+        <p>₹{{ item.product.price }}</p>
+        <p>Quantity: {{ item.quantity }}</p>
+      </div>
+      <button (click)="removeFromCart(i)">Remove</button>
+    </li>
+  </ng-container>
+</ul>
+
+
+
+<!-- <button
+(click)="removeFromCart(i)">
+
+Remove
+
+</button>
+
+
+</li>
+
+
+</ul> -->
+
+
+</div>
+
+
+
+
+
+<div 
+class="cart-footer"
+*ngIf="cartItems.length>0">
+
+
+<h3>
+
+Total: ₹{{totalPrice}}
+
+</h3>
+
+
+
+<button
+(click)="checkout()">
+
+Checkout
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>

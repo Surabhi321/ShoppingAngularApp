@@ -1,0 +1,52 @@
+.login {
+
+  width: 350px;
+
+  margin: 80px auto;
+
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 10px;
+
+  box-shadow: 0 0 10px #ccc;
+
+  text-align: center;
+
+}
+
+
+.login h1 {
+
+  margin-bottom: 20px;
+
+}
+
+
+.login button {
+
+  width: 100%;
+
+  padding: 12px;
+
+  margin: 10px 0;
+
+  border: none;
+
+  background: #1976d2;
+
+  color: white;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+
+}
+
+
+.login button:hover {
+
+  background: #0d47a1;
+
+}

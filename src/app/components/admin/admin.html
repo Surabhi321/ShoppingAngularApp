@@ -1,0 +1,243 @@
+<section class="admin-section">
+
+
+<div class="admin-tabs">
+
+
+<button 
+[class.active]="activeTab==='products'"
+(click)="activeTab='products'">
+
+📦 Products ({{products.length}})
+
+</button>
+
+
+
+<button
+[class.active]="activeTab==='orders'"
+(click)="activeTab='orders'">
+
+📋 Orders ({{orders.length}})
+
+</button>
+
+
+</div>
+
+
+
+
+<!-- PRODUCTS -->
+
+<div *ngIf="activeTab==='products'">
+
+
+<div class="admin-toolbar">
+
+<h2>
+Manage Products
+</h2>
+
+
+<button
+(click)="showAddForm=!showAddForm">
+
+{{showAddForm ? '✕ Cancel' : '+ Add Product'}}
+
+</button>
+
+
+</div>
+
+
+
+
+<form 
+*ngIf="showAddForm"
+(ngSubmit)="addProduct()">
+
+
+
+<label>
+Product Name
+</label>
+
+<input
+[(ngModel)]="newProduct.name"
+name="name"
+required>
+
+
+
+<label>
+Price
+</label>
+
+
+<input
+type="number"
+[(ngModel)]="newProduct.price"
+name="price"
+required>
+
+
+
+
+<label>
+Image URL
+</label>
+
+
+<input
+
+[(ngModel)]="newProduct.image"
+
+name="image"
+
+required>
+
+
+
+
+<button type="submit">
+
+Save Product
+
+</button>
+
+
+</form>
+
+
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Image</th>
+<th>Name</th>
+<th>Price</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody>
+
+
+<tr *ngFor="let p of products">
+
+
+<td>
+
+<img 
+[src]="p.image"
+width="80">
+
+</td>
+
+
+<td>
+
+{{p.name}}
+
+</td>
+
+
+<td>
+
+₹{{p.price}}
+
+</td>
+
+
+
+<td>
+
+
+<button
+(click)="deleteProduct(p.id)">
+
+Delete
+
+</button>
+
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+<!-- ORDERS -->
+
+
+<div *ngIf="activeTab==='orders'">
+
+
+<h2>
+Customer Orders
+</h2>
+
+
+
+<p *ngIf="orders.length===0">
+
+No orders yet.
+
+</p>
+
+
+
+<div *ngFor="let order of orders">
+
+
+<h3>
+Order
+</h3>
+
+
+<p>
+Name: {{order.fullName}}
+</p>
+
+
+<p>
+Email: {{order.email}}
+</p>
+
+
+<p>
+Amount: ₹{{order.totalAmount}}
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+</section>
